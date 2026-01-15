@@ -1,21 +1,20 @@
-// src/App.jsx
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "./Components/Navbar";
-import Products from "./Pages/Products";
-import ProductDetails from "./Pages/ProductDetails";
-import Cart from "./Pages/Cart";
+import React, { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
-function App() {
+import Signup from "./Pages/Signup";
+import Home from "./Pages/Home";
+import Profile from "./Pages/Profile";
+
+const App = () => {
+  const [user, setUser] = useState(null);
+
   return (
-    <BrowserRouter>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Products />} />
-        <Route path="/product/:id" element={<ProductDetails />} />
-        <Route path="/cart" element={<Cart />} />
-      </Routes>
-    </BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Signup setUser={setUser} />} />
+      <Route path="/home" element={<Home />} />
+      <Route path="/profile" element={<Profile user={user} />} />
+    </Routes>
   );
-}
+};
 
 export default App;
